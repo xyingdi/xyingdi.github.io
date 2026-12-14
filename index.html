@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOments of Silence · 断片后的沉默</title>
+<meta name="description" content="MOments of Silence — 原创叙事探索游戏《断片后的沉默》制作中">
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100svh; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: clamp(24px, 5vw, 56px);
+    background:
+      radial-gradient(70% 45% at 50% 46%, rgba(210,200,180,.07), transparent 70%),
+      radial-gradient(90% 60% at 50% 42%, #16171b 0%, #09090b 72%);
+    color: #f2f0eb; text-align: center;
+    font-family: "Didot", "Bodoni MT", Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  }
+  /* 入场：逐行浮现，不生硬 */
+  .rise { opacity: 0; transform: translateY(14px); filter: blur(4px);
+    animation: rise 1.6s cubic-bezier(.22,.61,.21,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
+  .d1 { animation-delay: .25s; } .d2 { animation-delay: .85s; }
+  .d3 { animation-delay: 1.5s; } .d4 { animation-delay: 2.15s; }
+  .d5 { animation-delay: 2.7s; } .d6 { animation-delay: 3.4s; }
+
+  .title { line-height: 1.06; font-weight: 400;
+    transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
+  body.gone .title { transition-delay: 2.4s; }
+  .line1 { font-size: clamp(54px, 12vw, 136px); letter-spacing: .005em;
+    display: flex; justify-content: center; align-items: baseline; }
+  .mo { font-size: 1.16em; display: inline-block;
+    transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
+  body.gone .mo { transform: scale(1.07); transition-delay: 2.4s;
+    animation: breathe 4.5s ease-in-out 5.4s infinite; }
+  @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .82; } }
+  .ments { max-width: 6em; overflow: hidden; white-space: nowrap;
+    transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 2.6s, filter 2.4s cubic-bezier(.4,0,.2,1) 2.6s, max-width 2.8s cubic-bezier(.65,0,.25,1) 0s; }
+  body.gone .ments { max-width: 0;
+    transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s, max-width 2.8s cubic-bezier(.65,0,.25,1) 2.4s; }
+  .line2 { font-size: clamp(32px, 7vw, 78px); letter-spacing: .16em; text-indent: .16em; margin-top: .14em; }
+  .fade { transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 2.6s, filter 2.4s cubic-bezier(.4,0,.2,1) 2.6s; }
+  body.gone .fade { opacity: 0 !important; filter: blur(6px); transition-delay: 0s; animation: none; }
+
+  .rule { width: 168px; height: 1px; margin: clamp(26px,5vh,44px) auto;
+    background: linear-gradient(90deg, transparent, rgba(242,240,235,.6), transparent); }
+  .cn { font-size: clamp(25px, 4.6vw, 44px); letter-spacing: .46em; text-indent: .46em; font-weight: 400; }
+  .tag { margin-top: clamp(30px,6vh,54px); font-style: italic;
+    font-size: clamp(15px,2.3vw,19px); color: #cfccc4; letter-spacing: .02em; }
+  .tag-cn { margin-top: 13px; font-size: clamp(13px,2vw,16px);
+    letter-spacing: .22em; text-indent: .22em; color: #9d9a92; }
+  .hint { width: 5px; height: 5px; border-radius: 50%; margin: clamp(38px,7vh,62px) auto 0;
+    background: rgba(242,240,235,.75); box-shadow: 0 0 14px rgba(242,240,235,.55);
+    animation: rise 1.6s cubic-bezier(.22,.61,.21,1) 3.4s forwards, pulse 2.6s ease-in-out 5.2s infinite;
+    transition: opacity 1.2s ease; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.7); opacity: .95; } }
+  body.gone .hint { opacity: 0; }
+  /* 只剩 MO 之后：下方慢慢浮出「陈默」 */
+  .chenmo { position: fixed; left: 0; right: 0; top: calc(50% + clamp(64px, 10vw, 104px));
+    font-family: "Songti SC", "STSong", Georgia, serif; font-weight: 400;
+    font-size: clamp(21px,3.6vw,34px); letter-spacing: 1.15em; text-indent: 1.15em; color: #b8b4aa;
+    opacity: 0; filter: blur(4px); transition: opacity 2.2s ease 0s, filter 2.2s ease 0s; pointer-events: none; }
+  body.gone .chenmo { opacity: 1; filter: none; transition-delay: 5.6s; }
+  footer { position: fixed; bottom: 24px; left: 0; right: 0; display: flex; justify-content: center; gap: 28px;
+    font-size: 12px; letter-spacing: .16em; color: #5d5b55;
+    font-family: -apple-system, "PingFang SC", sans-serif; }
+  footer a { color: #9d9a92; text-decoration: none; border-bottom: 1px solid rgba(157,154,146,.35); padding-bottom: 2px; }
+
+  /* 第二幕：官网正文 */
+  .site { position: fixed; inset: 0; overflow-y: auto; opacity: 0; pointer-events: none;
+    transition: opacity 1.8s ease; padding: clamp(40px,8vh,84px) clamp(24px,6vw,72px) 64px;
+    background: radial-gradient(80% 50% at 50% 0%, #14151a, #09090b 70%); cursor: auto; }
+  body.entered .site { opacity: 1; pointer-events: auto; }
+  body.entered main, body.entered .chenmo, body.entered footer { opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+  .site .inner { max-width: 880px; margin: 0 auto; text-align: left; }
+  .site h2 { font-size: clamp(30px,5vw,46px); font-weight: 400; letter-spacing: .04em; }
+  .site h2 .mo2 { font-size: 1.16em; }
+  .site .sub { margin-top: 10px; letter-spacing: .46em; color: #b8b4aa; font-size: clamp(15px,2.4vw,19px); }
+  .site section { margin-top: clamp(44px,8vh,72px); }
+  .site h3 { font-size: 13px; letter-spacing: .4em; color: #8f8c84; font-weight: 400;
+    font-family: -apple-system, "PingFang SC", sans-serif; margin-bottom: 18px; }
+  .site p { font-size: clamp(16px,2.4vw,19px); line-height: 1.95; color: #ddd9d0;
+    font-family: "Songti SC", "STSong", Georgia, serif; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
+  .shot { aspect-ratio: 16/9; border: 1px solid rgba(242,240,235,.14); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; color: #5d5b55; letter-spacing: .3em; font-size: 13px;
+    background: linear-gradient(160deg,#17181d,#0c0d10); }
+  .site .foot { margin-top: clamp(52px,9vh,84px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 13px; letter-spacing: .16em; color: #5d5b55; font-family: -apple-system, "PingFang SC", sans-serif; }
+  .site .foot a { color: #9d9a92; text-decoration: none; border-bottom: 1px solid rgba(157,154,146,.35); padding-bottom: 2px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1 class="title">
+      <div class="line1 rise d1"><span class="mo">MO</span><span class="fade ments">ments</span></div>
+      <div class="line2 fade rise d2">of Silence</div>
+    </h1>
+    <div class="rule fade rise d3"></div>
+    <div class="cn fade rise d3">断片后的沉默</div>
+    <p class="tag fade rise d4">Even the moments I can't remember are mine.</p>
+    <p class="tag-cn fade rise d5">那些无法记起的时光，同样属于我。</p>
+    <div class="hint rise d6" aria-hidden="true"></div>
+  </main>
+  <div class="chenmo">陈默</div>
+  <div class="site" id="site">
+    <div class="inner">
+      <h2><span class="mo2">MO</span>ments of Silence</h2>
+      <div class="sub">断片后的沉默</div>
+      <section>
+        <h3>关于</h3>
+        <p>陈默记不起很多事。母亲、教室、那场婚宴、2009 年的医院——记忆一片一片地回来，每一片都指向同一个问题。这是一款原创叙事探索游戏，改编自同名剧本。</p>
+      </section>
+      <section>
+        <h3>画面</h3>
+        <div class="shots"><div class="shot">制作中</div><div class="shot">制作中</div><div class="shot">制作中</div></div>
+      </section>
+      <section>
+        <h3>状态</h3>
+        <p>制作中。五幕已成形，第六幕《2011 年夏》与婚宴场景持续打磨。</p>
+      </section>
+      <div class="foot"><span>xyingdi.loc.cc</span><a href="https://github.com/xyingdi">GitHub · xyingdi</a></div>
+    </div>
+  </div>
+  <footer><span>制作中</span><a href="https://github.com/xyingdi">GitHub · xyingdi</a><span>xyingdi.loc.cc</span></footer>
+<script>
+  // 两段式：第一下点击 → 只剩 MO 与陈默；第二下点击 → 进入官网正文。不循环。
+  let stage = 0;
+  document.body.addEventListener('click', (e) => {
+    if (stage === 0) {
+      stage = 1;
+      document.body.classList.add('gone');
+      const mo = document.querySelector('.mo').getBoundingClientRect();
+      document.querySelector('.title').style.transform =
+        'translateY(' + (innerHeight / 2 - (mo.top + mo.height / 2)) + 'px)';
+    } else if (stage === 1) {
+      stage = 2;
+      document.body.classList.add('entered');
+    }
+  });
+</script>
+</body>
+</html>
