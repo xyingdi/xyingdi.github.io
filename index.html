@@ -19,8 +19,7 @@
     font-family: "Didot", "Bodoni MT", Georgia, "Times New Roman", "Songti SC", "STSong", serif;
   }
   /* 入场：逐行浮现，不生硬 */
-  .rise { opacity: 0; transform: translateY(14px); filter: blur(4px);
-    animation: rise 1.6s cubic-bezier(.22,.61,.21,1) forwards; }
+  .rise { animation: rise 1.6s cubic-bezier(.22,.61,.21,1) backwards; }
   @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
   .d1 { animation-delay: .25s; } .d2 { animation-delay: .85s; }
   .d3 { animation-delay: 1.5s; } .d4 { animation-delay: 2.15s; }
@@ -29,7 +28,6 @@
   .title { line-height: 1.06; font-weight: 400;
     transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
   body.gone .title { transition-delay: 2.4s; }
-  body.gone .line1 { animation: none; opacity: 1; filter: none; }
   .line1 { font-size: clamp(54px, 12vw, 136px); letter-spacing: .005em;
     display: flex; justify-content: center; align-items: baseline; }
   .mo { font-size: 1.16em; display: inline-block;
@@ -43,7 +41,7 @@
     transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s, max-width 2.8s cubic-bezier(.65,0,.25,1) 2.4s; }
   .line2 { font-size: clamp(32px, 7vw, 78px); letter-spacing: .16em; text-indent: .16em; margin-top: .14em; }
   .fade { transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 2.6s, filter 2.4s cubic-bezier(.4,0,.2,1) 2.6s; }
-  body.gone .fade { opacity: 0 !important; filter: blur(6px); transition-delay: 0s; animation: none; }
+  body.gone .fade { opacity: 0; filter: blur(6px); transition-delay: 0s; }
 
   .rule { width: 168px; height: 1px; margin: clamp(26px,5vh,44px) auto;
     background: linear-gradient(90deg, transparent, rgba(242,240,235,.6), transparent); }
@@ -54,13 +52,13 @@
     letter-spacing: .22em; text-indent: .22em; color: #9d9a92; }
   .hint { width: 5px; height: 5px; border-radius: 50%; margin: clamp(38px,7vh,62px) auto 0;
     background: rgba(242,240,235,.75); box-shadow: 0 0 14px rgba(242,240,235,.55);
-    animation: rise 1.6s cubic-bezier(.22,.61,.21,1) 3.4s forwards, pulse 2.6s ease-in-out 5.2s infinite;
+    animation: rise 1.6s cubic-bezier(.22,.61,.21,1) 3.4s backwards, pulse 2.6s ease-in-out 5.2s infinite;
     transition: opacity 1.2s ease; }
   @keyframes pulse { 0%,100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.7); opacity: .95; } }
   body.gone .hint { opacity: 0; }
   /* 「默」从一开始就在：其他字消失后它滑到 MO 下方，「陈」在它左边浮现 */
   .cn { transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
-  body.gone .cn { transition-delay: 2.4s; animation: none; opacity: 1; filter: none; }
+  body.gone .cn { transition-delay: 2.4s; }
   .mo-cn { position: relative; }
   .chen { position: absolute; right: 100%; margin-right: .46em; opacity: 0; filter: blur(4px);
     transition: opacity 2.2s ease 0s, filter 2.2s ease 0s; }
@@ -75,7 +73,11 @@
     transition: opacity 1.8s ease; padding: clamp(40px,8vh,84px) clamp(24px,6vw,72px) 64px;
     background: radial-gradient(80% 50% at 50% 0%, #14151a, #09090b 70%); cursor: auto; }
   body.entered .site { opacity: 1; pointer-events: auto; }
-  body.entered main, body.entered footer { opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+  body.entered main, body.entered footer { opacity: 0; pointer-events: none; filter: blur(8px);
+    transform: scale(1.04); transition: opacity 1.6s ease, filter 1.6s ease, transform 1.6s cubic-bezier(.22,.61,.21,1); }
+  main { transition: opacity 1.6s ease, filter 1.6s ease, transform 1.6s cubic-bezier(.22,.61,.21,1); }
+  .site .inner { transform: translateY(26px); opacity: 0; transition: transform 1.8s cubic-bezier(.22,.61,.21,1) .35s, opacity 1.8s ease .35s; }
+  body.entered .site .inner { transform: none; opacity: 1; }
   .site .inner { max-width: 880px; margin: 0 auto; text-align: left; }
   .site h2 { font-size: clamp(30px,5vw,46px); font-weight: 400; letter-spacing: .04em; }
   .site h2 .mo2 { font-size: 1.16em; }
