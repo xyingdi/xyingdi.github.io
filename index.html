@@ -29,6 +29,7 @@
   .title { line-height: 1.06; font-weight: 400;
     transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
   body.gone .title { transition-delay: 2.4s; }
+  body.gone .line1 { animation: none; opacity: 1; filter: none; }
   .line1 { font-size: clamp(54px, 12vw, 136px); letter-spacing: .005em;
     display: flex; justify-content: center; align-items: baseline; }
   .mo { font-size: 1.16em; display: inline-block;
@@ -59,7 +60,7 @@
   body.gone .hint { opacity: 0; }
   /* 「默」从一开始就在：其他字消失后它滑到 MO 下方，「陈」在它左边浮现 */
   .cn { transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
-  body.gone .cn { transition-delay: 2.4s; }
+  body.gone .cn { transition-delay: 2.4s; animation: none; opacity: 1; filter: none; }
   .mo-cn { position: relative; }
   .chen { position: absolute; right: 100%; margin-right: .46em; opacity: 0; filter: blur(4px);
     transition: opacity 2.2s ease 0s, filter 2.2s ease 0s; }
