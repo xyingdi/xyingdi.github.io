@@ -41,7 +41,7 @@
     transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s, max-width 3.2s cubic-bezier(.45,0,.2,1) 2.6s; }
   .line2 { font-size: clamp(32px, 7vw, 78px); letter-spacing: .16em; text-indent: .16em; margin-top: .14em; }
   .fade { transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 2.6s, filter 2.4s cubic-bezier(.4,0,.2,1) 2.6s; }
-  body.gone .fade { opacity: 0; filter: blur(6px); animation: none; transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s; }
+  body.gone .fade { opacity: 0; filter: blur(6px); transition-delay: 0s; }
 
   .rule { width: 168px; height: 1px; margin: clamp(26px,5vh,44px) auto;
     background: linear-gradient(90deg, transparent, rgba(242,240,235,.6), transparent); }
