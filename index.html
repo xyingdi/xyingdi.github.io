@@ -57,12 +57,13 @@
     transition: opacity 1.2s ease; }
   @keyframes pulse { 0%,100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.7); opacity: .95; } }
   body.gone .hint { opacity: 0; }
-  /* 只剩 MO 之后：下方慢慢浮出「陈默」 */
-  .chenmo { position: fixed; left: 0; right: 0; top: calc(50% + clamp(64px, 10vw, 104px));
-    font-family: "Songti SC", "STSong", Georgia, serif; font-weight: 400;
-    font-size: clamp(21px,3.6vw,34px); letter-spacing: 1.15em; text-indent: 1.15em; color: #b8b4aa;
-    opacity: 0; filter: blur(4px); transition: opacity 2.2s ease 0s, filter 2.2s ease 0s; pointer-events: none; }
-  body.gone .chenmo { opacity: 1; filter: none; transition-delay: 5.6s; }
+  /* 「默」从一开始就在：其他字消失后它滑到 MO 下方，「陈」在它左边浮现 */
+  .cn { transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
+  body.gone .cn { transition-delay: 2.4s; }
+  .mo-cn { position: relative; }
+  .chen { position: absolute; right: 100%; margin-right: .46em; opacity: 0; filter: blur(4px);
+    transition: opacity 2.2s ease 0s, filter 2.2s ease 0s; }
+  body.gone .chen { opacity: 1; filter: none; transition-delay: 5.6s; }
   footer { position: fixed; bottom: 24px; left: 0; right: 0; display: flex; justify-content: center; gap: 28px;
     font-size: 12px; letter-spacing: .16em; color: #5d5b55;
     font-family: -apple-system, "PingFang SC", sans-serif; }
@@ -73,7 +74,7 @@
     transition: opacity 1.8s ease; padding: clamp(40px,8vh,84px) clamp(24px,6vw,72px) 64px;
     background: radial-gradient(80% 50% at 50% 0%, #14151a, #09090b 70%); cursor: auto; }
   body.entered .site { opacity: 1; pointer-events: auto; }
-  body.entered main, body.entered .chenmo, body.entered footer { opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+  body.entered main, body.entered footer { opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
   .site .inner { max-width: 880px; margin: 0 auto; text-align: left; }
   .site h2 { font-size: clamp(30px,5vw,46px); font-weight: 400; letter-spacing: .04em; }
   .site h2 .mo2 { font-size: 1.16em; }
@@ -99,12 +100,11 @@
       <div class="line2 fade rise d2">of Silence</div>
     </h1>
     <div class="rule fade rise d3"></div>
-    <div class="cn fade rise d3">断片后的沉默</div>
+    <div class="cn rise d3"><span class="fade">断片后的沉</span><span class="mo-cn" id="moCn"><span class="chen">陈</span>默</span></div>
     <p class="tag fade rise d4">Even the moments I can't remember are mine.</p>
     <p class="tag-cn fade rise d5">那些无法记起的时光，同样属于我。</p>
     <div class="hint rise d6" aria-hidden="true"></div>
   </main>
-  <div class="chenmo">陈默</div>
   <div class="site" id="site">
     <div class="inner">
       <h2><span class="mo2">MO</span>ments of Silence</h2>
@@ -135,6 +135,11 @@
       const mo = document.querySelector('.mo').getBoundingClientRect();
       document.querySelector('.title').style.transform =
         'translateY(' + (innerHeight / 2 - (mo.top + mo.height / 2)) + 'px)';
+      const moCn = document.getElementById('moCn').getBoundingClientRect();
+      const targetY = innerHeight / 2 + mo.height * 0.78;
+      const dx = innerWidth / 2 - (moCn.left + moCn.width / 2) + moCn.width * 0.73;
+      document.querySelector('.cn').style.transform =
+        'translate(' + dx + 'px,' + (targetY - (moCn.top + moCn.height / 2)) + 'px)';
     } else if (stage === 1) {
       stage = 2;
       document.body.classList.add('entered');
