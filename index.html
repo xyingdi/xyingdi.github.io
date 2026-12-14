@@ -133,12 +133,13 @@
       stage = 1;
       document.body.classList.add('gone');
       const mo = document.querySelector('.mo').getBoundingClientRect();
+      const moCn0 = document.getElementById('moCn').getBoundingClientRect();
       document.querySelector('.title').style.transform =
-        'translateY(' + (innerHeight / 2 - (mo.top + mo.height / 2)) + 'px)';
+        'translate(' + (-(moCn0.width * 0.62)) + 'px,' + (innerHeight / 2 - (mo.top + mo.height / 2)) + 'px)';
       const moCn = document.getElementById('moCn').getBoundingClientRect();
       const moW = mo.width * 1.07;
       const targetY = innerHeight / 2 + mo.height * 0.32;
-      const dx = innerWidth / 2 + moW / 2 + moCn.width * 0.62 - (moCn.left + moCn.width / 2);
+      const dx = innerWidth / 2 - moCn.width * 0.62 + moW / 2 + moCn.width * 0.62 - (moCn.left + moCn.width / 2);
       document.querySelector('.cn').style.transform =
         'translate(' + dx + 'px,' + (targetY - (moCn.top + moCn.height / 2)) + 'px)';
     } else if (stage === 1) {
