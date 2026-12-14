@@ -26,19 +26,19 @@
   .d5 { animation-delay: 2.7s; } .d6 { animation-delay: 3.4s; }
 
   .title { line-height: 1.06; font-weight: 400;
-    transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
-  body.gone .title { transition-delay: 2.4s; }
+    transition: transform 3.2s cubic-bezier(.45,0,.2,1) 0s; }
+  body.gone .title { transition-delay: 2.6s; }
   .line1 { font-size: clamp(54px, 12vw, 136px); letter-spacing: .005em;
     display: flex; justify-content: center; align-items: baseline; }
   .mo { font-size: 1.16em; display: inline-block;
-    transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
-  body.gone .mo { transform: scale(1.07); transition-delay: 2.4s;
+    transition: transform 3.2s cubic-bezier(.45,0,.2,1) 0s; }
+  body.gone .mo { transform: scale(1.07); transition-delay: 2.6s;
     animation: breathe 4.5s ease-in-out 5.4s infinite; }
   @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .82; } }
   .ments { max-width: 6em; overflow: hidden; white-space: nowrap;
     transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 2.6s, filter 2.4s cubic-bezier(.4,0,.2,1) 2.6s, max-width 2.8s cubic-bezier(.65,0,.25,1) 0s; }
   body.gone .ments { max-width: 0;
-    transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s, max-width 2.8s cubic-bezier(.65,0,.25,1) 2.4s; }
+    transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s, max-width 3.2s cubic-bezier(.45,0,.2,1) 2.6s; }
   .line2 { font-size: clamp(32px, 7vw, 78px); letter-spacing: .16em; text-indent: .16em; margin-top: .14em; }
   .fade { transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 2.6s, filter 2.4s cubic-bezier(.4,0,.2,1) 2.6s; }
   body.gone .fade { opacity: 0; filter: blur(6px); animation: none; transition: opacity 2.4s cubic-bezier(.4,0,.2,1) 0s, filter 2.4s cubic-bezier(.4,0,.2,1) 0s; }
@@ -57,8 +57,8 @@
   @keyframes pulse { 0%,100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.7); opacity: .95; } }
   body.gone .hint { opacity: 0; }
   /* 「默」从一开始就在：其他字消失后它滑到 MO 下方，「陈」在它左边浮现 */
-  .cn { transition: transform 2.8s cubic-bezier(.65,0,.25,1) 0s; }
-  body.gone .cn { transition-delay: 2.4s; }
+  .cn { transition: transform 3.2s cubic-bezier(.45,0,.2,1) 0s; }
+  body.gone .cn { transition-delay: 2.6s; }
   .mo-cn { position: relative; }
   .chen { position: absolute; right: 100%; margin-right: .46em; opacity: 0; filter: blur(4px);
     transition: opacity 2.2s ease 0s, filter 2.2s ease 0s; }
