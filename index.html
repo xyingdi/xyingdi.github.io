@@ -103,7 +103,7 @@
       <div class="line2 fade rise d2">of Silence</div>
     </h1>
     <div class="rule fade rise d3"></div>
-    <div class="cn rise d3"><span class="fade">断片后的沉</span><span class="mo-cn" id="moCn">默</span></div>
+    <div class="cn fade rise d3">断片后的沉默</div>
     <p class="tag fade rise d4">Even the moments I can't remember are mine.</p>
     <p class="tag-cn fade rise d5">那些无法记起的时光，同样属于我。</p>
     <div class="hint rise d6" aria-hidden="true"></div>
@@ -129,22 +129,15 @@
   </div>
   <footer><span>制作中</span><a href="https://github.com/xyingdi">GitHub · xyingdi</a><span>xyingdi.loc.cc</span></footer>
 <script>
-  // 两段式：第一下点击 → 只剩 MO 与陈默；第二下点击 → 进入官网正文。不循环。
+  // 两段式：第一下点击 → 只剩 MO；第二下点击 → 进入官网正文。不循环。
   let stage = 0;
   document.body.addEventListener('click', (e) => {
     if (stage === 0) {
       stage = 1;
       document.body.classList.add('gone');
       const mo = document.querySelector('.mo').getBoundingClientRect();
-      const moCn0 = document.getElementById('moCn').getBoundingClientRect();
       document.querySelector('.title').style.transform =
-        'translate(' + (-(moCn0.width * 0.62)) + 'px,' + (innerHeight / 2 - (mo.top + mo.height / 2)) + 'px)';
-      const moCn = document.getElementById('moCn').getBoundingClientRect();
-      const moW = mo.width * 1.07;
-      const targetY = innerHeight / 2 + mo.height * 0.32;
-      const dx = innerWidth / 2 - moCn.width * 0.62 + moW / 2 + moCn.width * 0.62 - (moCn.left + moCn.width / 2);
-      document.querySelector('.cn').style.transform =
-        'translate(' + dx + 'px,' + (targetY - (moCn.top + moCn.height / 2)) + 'px)';
+        'translateY(' + (innerHeight / 2 - (mo.top + mo.height / 2)) + 'px)';
     } else if (stage === 1) {
       stage = 2;
       document.body.classList.add('entered');
