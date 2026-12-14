@@ -20,7 +20,7 @@
   }
   /* 入场：逐行浮现，不生硬 */
   .rise { animation: rise 1.6s cubic-bezier(.22,.61,.21,1) backwards; }
-  @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
   .d1 { animation-delay: .25s; } .d2 { animation-delay: .85s; }
   .d3 { animation-delay: 1.5s; } .d4 { animation-delay: 2.15s; }
   .d5 { animation-delay: 2.7s; } .d6 { animation-delay: 3.4s; }
