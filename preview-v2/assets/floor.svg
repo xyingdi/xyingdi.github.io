@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="oak" x2=".15" y2="1">
+      <stop stop-color="#171414"/><stop offset=".4" stop-color="#513829"/><stop offset="1" stop-color="#1a1917"/>
+    </linearGradient>
+    <linearGradient id="sun" x2=".7" y2="1">
+      <stop stop-color="#f1e6ce"/><stop offset=".46" stop-color="#f4bd86"/><stop offset="1" stop-color="#e37946" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#171411"/><stop offset=".04" stop-color="#eebd87"/><stop offset=".09" stop-color="#89623f"/>
+      <stop offset=".16" stop-color="#161310"/><stop offset=".36" stop-color="#483725"/><stop offset=".61" stop-color="#201b14"/>
+      <stop offset=".8" stop-color="#79451f"/><stop offset=".93" stop-color="#2d190d"/><stop offset="1" stop-color="#100f0d"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#f1c991"/><stop offset=".12" stop-color="#b7956d"/><stop offset=".52" stop-color="#776047"/><stop offset="1" stop-color="#271d17"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="haze"><feGaussianBlur stdDeviation="22"/></filter>
+    <path id="spill" d="M299 127l205 4L-24 416v-98zm235 6 134 3L321 455H-23zM206 49l335 31-60 36-209-4z"/>
+    <pattern id="grain" width="267" height="49" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
+      <path d="M0 10q31 4 96 1t118-1h53M36 22q78-6 202-3M74 39l67-4 44 1 66-4M5 23l14-1m-6 6 144-5M0 48h267" fill="none" stroke="#321d12" opacity=".46"/>
+      <path d="M55 7h128m-46 26 74-2M0 46h267M0 27h44" stroke="#f1e6ce" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="url(#oak)" d="M0 0h800v450H0z"/>
+  <use href="#spill" fill="url(#sun)" filter="url(#haze)" opacity=".85"/>
+  <use href="#spill" fill="url(#sun)" filter="url(#soft)"/>
+  <path fill="url(#grain)" d="M0 85h800v365H0z"/>
+  <path d="M0 158l800-9M0 203l800-20M0 270l800-36M0 366l800-57M211 450l590-61M172 157l-92 43m450 47 31-53M237 352l72-100m180 169 54-94" stroke="#211913" fill="none" opacity=".65" stroke-width="2"/>
+  <g filter="url(#soft)">
+    <path fill="#111212" d="M-20-10h392l-11 93-40 10-7 79-44 1-8-84L0 113zm580 0h259v215l-107-29-19-54-116-33z"/>
+    <path fill="#25201b" d="M632-30h225v245L629 101z"/>
+    <path fill="#191511" d="M538 91l141 14 121 77v149L694 219h-21l-15-80-69-8-3 74-35-2z"/>
+    <path d="M542 93l132 9 39 23" fill="none" stroke="#e7b680" stroke-width="5"/>
+  </g>
+  <path d="M296 262l226 17 252 160-161 7-239-133-183-10z" opacity=".7" filter="url(#soft)" fill="#100e0c"/>
+  <g transform="rotate(9 411 254)">
+    <ellipse cx="448" cy="302" rx="194" ry="18" fill="#0d0d0c" opacity=".9" filter="url(#soft)"/>
+    <path fill="url(#glass)" d="M192 235q-6 1-6 12v20q1 7 6 7h102q26 0 46 20 12 13 29 13h211q26 0 27-22v-64q-1-21-22-23H369q-16 0-27 14-20 23-53 23z"/>
+    <path fill="none" d="M203 241h79q39 1 62-22t75-15h148m-177-3h63m130 5q20 0 18 25m-216 49q-34 6-44-10" stroke="#f1e6ce" stroke-width="2" opacity=".78"/>
+    <path fill="#d89a59" opacity=".56" d="M307 239q24-6 42-26l19-5-24 22zm-51 6h44l-6 5h-38zm284-29h30v9h-30z"/>
+    <path fill="url(#paper)" d="M392 198h131q-16 47 1 108H394q-18-44-2-108z"/>
+    <path fill="none" stroke="#4b2518" d="M400 200q-16 55 3 104m107-104q-16 55 3 104m-5-104q-16 55 3 104"/>
+    <ellipse cx="454" cy="246" rx="33" ry="39" fill="#5d3324" opacity=".7"/>
+    <ellipse cx="454" cy="246" rx="28" ry="34" fill="none" stroke="#c69a68"/>
+    <path d="M222 236q-10 17 0 37m-8-37q-9 15-1 37m369-74q-19 48 1 106" fill="none" stroke="#171310" stroke-width="5"/>
+    <ellipse cx="592" cy="252" rx="15" ry="49" stroke="#946b44" stroke-width="4" fill="#130f0c"/>
+    <ellipse cx="188" cy="255" rx="5" ry="18" fill="#0c0c0b" stroke="#e1bb8f"/>
+  </g>
+  <path d="M286 265q-121-19-154 4t-78 21m170-21q-81-5-73 9m-30 14-16 3m183-21-43-1" stroke="#ffe4b7" stroke-width="2" fill="none" opacity=".8"/>
+  <path d="M77 8l403 440h177L453-24z" fill="url(#sun)" opacity=".12" filter="url(#haze)"/>
+</svg>
